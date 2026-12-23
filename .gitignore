@@ -1,0 +1,13 @@
+node_modules/
+.cache/
+data/
+exports/
+dist-web/
+dist-server/
+release/
+vendor/ffmpeg/
+vendor/models/
+_research/
+_demo_screenshots/
+*.log
+.env

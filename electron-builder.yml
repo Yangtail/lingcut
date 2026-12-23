@@ -1,0 +1,42 @@
+appId: com.lingcut.app
+productName: LingCut
+artifactName: ${productName}-${version}-${target}.${ext}
+asar: false
+npmRebuild: false
+buildDependenciesFromSource: false
+
+directories:
+  output: release/packages
+
+files:
+  - desktop/**/*
+  - dist-server/**/*
+
+extraResources:
+  - from: dist-web
+    to: dist-web
+  - from: vendor/ffmpeg
+    to: vendor/ffmpeg
+  - from: vendor/models
+    to: vendor/models
+  - from: skills
+    to: skills
+
+win:
+  target:
+    - target: portable
+      arch: [x64]
+    - target: nsis
+      arch: [x64]
+
+portable:
+  artifactName: LingCut-Portable-${version}.${ext}
+
+nsis:
+  artifactName: LingCut-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 灵剪 AI
